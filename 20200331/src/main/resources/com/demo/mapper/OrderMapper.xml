@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.mapper.OrderMapper">
+    <select id="findCountByStartDateAndEndDateAndIds" resultType="map">
+        select c.id id,c.name name,COUNT(0) `count` from city c , `order` o
+        where
+          c.id = o.c_id
+        <if test="ids != null and  ids.size()>0">
+            and c.id in
+            <foreach collection="ids" item="item" open="(" separator="," close=")">
+                   #{item}
+            </foreach>
+        </if>
+        <if test="order.endDate != null">
+            <![CDATA[
+                and o.end_date <= #{order.endDate}
+            ]]>
+        </if>
+        <if test="order.startDate == null">
+            <![CDATA[
+                and o.start_date >= #{order.startDate}
+            ]]>
+        </if>
+        group by c.id
+    </select>  <select id="findSumAmountByStartDateAndEndDateAndIds" resultType="map">
+    select c.id id,c.name name,SUM(o.amount) `sum` from city c , `order` o
+    where
+    c.id = o.c_id
+    <if test="ids != null and  ids.size()>0">
+        and c.id in
+        <foreach collection="ids" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </if>
+    <if test="order.endDate != null">
+        <![CDATA[
+                and o.end_date <= #{order.endDate}
+            ]]>
+    </if>
+    <if test="order.startDate == null">
+        <![CDATA[
+                and o.start_date >= #{order.startDate}
+            ]]>
+    </if>
+    group by c.id
+</select>
+</mapper>

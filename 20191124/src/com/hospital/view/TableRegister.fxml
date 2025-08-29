@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="485.0" prefWidth="742.0" xmlns="http://javafx.com/javafx/8.0.121" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hospital.view.controller.TableRegister">
+    <children>
+        <TableView fx:id="tableView" layoutY="-1.0" prefHeight="448.0" prefWidth="742.0">
+            <columns>
+                <TableColumn fx:id="numberColumn" prefWidth="138.0" text="挂号编号" />
+                <TableColumn fx:id="patientColumn" prefWidth="130.0" text="病人名称" />
+                <TableColumn fx:id="dateColumn" prefWidth="159.0" text="挂号日期时间" />
+                <TableColumn fx:id="doctorNameColumn" prefWidth="157.0" text="医生姓名" />
+                <TableColumn fx:id="statusColumn" prefWidth="157.0" text="状态" />
+            </columns>
+        </TableView>
+        <Button layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onMouseClicked="#exit" text="退出" />
+        <Button fx:id="payment" layoutX="124.0" layoutY="450.0" mnemonicParsing="false" onMouseClicked="#openPayment" text="缴费">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Button>
+        <Button fx:id="retreat" layoutX="234.0" layoutY="450.0" mnemonicParsing="false" onMouseClicked="#retreat" text="退号">
+            <font>
+                <Font size="16.0" />
+            </font>
+        </Button>
+    </children>
+</AnchorPane>

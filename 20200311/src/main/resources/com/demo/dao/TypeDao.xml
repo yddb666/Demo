@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.dao.TypeDao">
+	<insert id="save" parameterType="Type">
+		insert into type
+		(id,name)
+		values(#{id},#{name})
+	</insert>
+	<delete id="delete" parameterType="int">
+		delete from type where
+		id=#{id}
+	</delete>
+	<select id="findAll" resultType="Type">
+		select * from type
+	</select>
+	<select id="findById" resultType="Type">
+		select * from type where
+		id = #{id}
+	</select>
+	<select id="findByName" resultType="Type">
+		select * from type where
+		name = #{name}
+	</select>
+	<update id="update">
+		update type set name = #{name} where id =
+		#{id}
+	</update>
+	<select id="findByType" resultType="Type">
+		select * from type where
+		type = #{type}
+	</select>
+</mapper>

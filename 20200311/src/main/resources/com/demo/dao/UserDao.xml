@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.dao.UserDao">
+	<insert id="save" parameterType="User">
+		insert into user
+		(id,name,phone,sex,birthday,password)
+		values(#{id},#{name},#{phone},#{sex},#{birthday},#{password})
+	</insert>
+	<delete id="delete" parameterType="int">
+		delete from user where
+		id=#{id}
+	</delete>
+	<select id="findAll" resultType="User">
+		select * from user
+	</select>
+	<select id="findById" resultType="User">
+		select * from user where
+		id = #{id}
+	</select>
+	<select id="findByName" resultType="User">
+		select * from user where
+		name = #{name}
+	</select>
+	<update id="update">
+		update user set name = #{name},phone =
+		#{phone},sex = #{sex},birthday = #{birthday},password = #{password} where id =
+		#{id}
+	</update>
+</mapper>

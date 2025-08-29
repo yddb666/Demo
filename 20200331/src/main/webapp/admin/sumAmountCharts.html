@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>列表</title>
+    <meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="../plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../plugins/adminLTE/css/AdminLTE.css">
+    <link rel="stylesheet" href="../plugins/adminLTE/css/skins/_all-skins.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../plugins/bootstrap-select/css/bootstrap-select.min.css">
+    <script src="../plugins/jQuery/jquery-2.2.3.min.js"></script>
+    <script src="../plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../plugins/bootstrap-select/js/bootstrap-select.min.js"></script>
+    <script src="../plugins/bootstrap-select/js/i18n/defaults-zh_CN.min.js"></script>
+
+    <!-- 引入vue与axios -->
+    <script src="/js/vue.min.js"></script>
+    <script src="/js/axios.min.js"></script>
+    <!-- 引入分页组件 -->
+    <script src="/js/echarts.min.js"></script>
+
+</head>
+<body class="hold-transition skin-red sidebar-mini">
+<!-- .box-body -->
+<div id="app">
+    <div class="box-header with-border">
+        <h3 class="box-title">各城市收入统计图</h3>
+    </div>
+
+    <div class="box-body">
+        <!-- 数据表格 -->
+        <div class="table-box">
+            <!--工具栏-->
+            <div class="form-group form-inline">
+                <!--  查询条件区-->
+                <div class="form-group">
+                    <input class="form-control" type="datetime-local" v-model="searchEntity.startDate">-
+                    <input class="form-control" type="datetime-local" v-model="searchEntity.endDate">
+                </div>
+                <button type="button" class="btn btn-default" @click="search(1)">
+                    <i class="fa fa-trash-o"></i> 查询
+                </button>
+            </div>
+        </div>
+        <!--工具栏/-->
+
+        <!--数据列表-->
+        <div class="table-responsive">
+            <div id="main" style="height:400px;">
+
+            </div>
+        </div>
+        <!-- 数据表格 /-->
+
+
+    </div>
+</div>
+</body>
+<script type="text/javascript">
+    // 基于准备好的dom，初始化echarts实例
+
+
+    // 指定图表的配置项和数据
+
+
+    // 使用刚指定的配置项和数据显示图表。
+
+
+    var vue = new Vue({
+            el: '#app', // 元素绑定
+            data: { // 数据模型
+                searchEntity: {
+                    startDate: '2020-01-01T00:00',
+                    endDate: '2020-04-30T00:00'
+                },
+                option: {
+                    title: {
+                        text: ''
+                    },
+                    tooltip: {},
+                    legend: {
+                        data: ['收入金额']
+                    },
+                    xAxis: {
+                        data: []
+                    },
+                    yAxis: {},
+                    series: [{
+                        name: '金额',
+                        type: 'line',
+                        data: []
+                    }]
+                }
+            },
+            methods: { // 定义操作方法
+                search: function () { // 搜索方法
+                    // 发送异步请求
+                    axios.get("/order/findSumAmountByStartDateAndEndDateAndIds",
+                        {params: this.searchEntity})
+                        .then(function (response) {
+                            if (response.data!=null&&response.data.length>0){
+                                vue.option.series[0].data=[];
+                                for (var data of response.data){
+                                    vue.option.series[0].data.push(data.sum);
+                                }
+                            }
+                            var myChart = echarts.init(document.getElementById('main'));
+                            myChart.setOption(vue.option);
+                        });
+                },
+                getCityList: function () {
+                    axios.get("/index/admin/getCityList").then(function (response) {
+                        for (var data of response.data){
+                            vue.option.xAxis.data.push(data.name);
+                            vue.option.series[0].data.push(0);
+                        }
+                    });
+                }
+            },
+            created: function () { // 创建生命周期(初始化方法)
+                // 调用搜索方法
+                this.getCityList();
+                var date = new Date();
+                this.searchEntity.startDate = date.getFullYear()+"-"+((date.getMonth()+1).length==2?(date.getMonth()+1):'0'+(date.getMonth()+1))+"-"+(date.getDate()>=10?date.getDate():'0'+date.getDate())+"T00:00";
+                this.searchEntity.endDate = date.getFullYear()+"-"+((date.getMonth()+1).length==2?(date.getMonth()+1):'0'+(date.getMonth()+1))+"-"+(date.getDate()>=10?date.getDate():'0'+date.getDate())+"T00:00";
+                this.search();
+            }
+        })
+    ;
+</script>
+</html>

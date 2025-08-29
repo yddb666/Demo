@@ -1,0 +1,373 @@
+﻿<!DOCTYPE HTML>
+<html xmlns:wb="http://open.weibo.com/wb">
+<head>
+    <script id="allmobilize" charset="utf-8" src="style/js/allmobilize.min.js"></script>
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <link rel="alternate" media="handheld"/>
+    <!-- end 云适配 -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>前端开发全国-职位搜索-拉勾网-最专业的互联网招聘平台</title>
+    <meta property="qc:admins" content="23635710066417756375"/>
+    <meta content="前端开发招聘  全国地区招聘 紫色医疗招聘前端开发,月薪:10k-20k,要求:本科及以上学历,3-5年工作经验。职位诱惑：借移动医疗大势享受坐直升飞机的职场发展 公司规模:15-50人移动互联网 ,健康医疗类公司招聘信息汇总  最新最热门互联网行业招聘信息，尽在拉勾网"
+          name="description">
+    <meta content="前端开发招聘,全国地区前端开发招聘,紫色医疗招聘前端开发,移动互联网 类公司招聘信息汇总,健康医疗类公司招聘信息汇总,拉勾招聘,拉勾网,互联网招聘" name="keywords">
+    <meta name="baidu-site-verification" content="QIQ6KC1oZ6"/>
+
+    <!-- <div class="web_root"  style="display:none">h</div> -->
+    <script type="text/javascript">
+        var ctx = "h";
+        console.log(1);
+    </script>
+    <link rel="Shortcut Icon" href="http://www.lagou.com/h/images/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="style/css/style.css"/>
+    <link rel="stylesheet" type="text/css" href="style/css/external.min.css"/>
+    <link rel="stylesheet" type="text/css" href="style/css/popup.css"/>
+    <script src="style/js/jquery.1.10.1.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="style/js/jquery.lib.min.js"></script>
+    <script src="style/js/ajaxfileupload.js" type="text/javascript"></script>
+    <script type="text/javascript" src="style/js/additional-methods.js"></script>
+    <!--[if lte IE 8]>
+    <script type="text/javascript" src="style/js/excanvas.js"></script>
+    <![endif]-->
+    <script type="text/javascript">
+        var youdao_conv_id = 271546;
+    </script>
+    <script type="text/javascript" src="style/js/conv.js"></script>
+    <script src="js/vue.min.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/location.js"></script>
+</head>
+<body>
+<div id="app">
+<div id="body">
+    <div id="header">
+        <div class="wrapper">
+            <a class="logo" href="h/">
+                <img width="229" height="43" alt="拉勾招聘-专注互联网招聘" src="style/images/logo.png">
+            </a>
+            <ul id="navheader" class="reset">
+                <li><a href="JobSearch.html">找工作</a></li>
+                <li><a href="ResumeList.html">简历与自我介绍</a></li>
+                <li><a href="UserFindDelivery.html">我的投递</a></li>
+                <li><a href="InformationList.html">资讯</a></li>
+                <li><a href="UserInfo.html">账号设置</a></li>
+                <li><a href="logout">退出</a></li>
+            </ul>
+            <dl class="collapsible_menu">
+                <dt>
+                    <span v-if="login">{{login.user.email}}&nbsp;</span>
+                </dt>
+
+            </dl>
+        </div>
+    </div><!-- end #header -->
+    <div id="container">
+
+       <!-- <div class="sidebar">
+            <div id="options" class="greybg">
+                <dl>
+                    <dt>月薪范围 <em></em></dt>
+                    <dd>
+                        <div>2k以下</div>
+                        <div>2k-5k</div>
+                        <div>5k-10k</div>
+                        <div>10k-15k</div>
+                        <div>15k-25k</div>
+                        <div>25k-50k</div>
+                        <div>50k以上</div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>工作经验 <em></em></dt>
+                    <dd>
+                        <div>不限</div>
+                        <div>应届毕业生</div>
+                        <div>1年以下</div>
+                        <div>1-3年</div>
+                        <div>3-5年</div>
+                        <div>5-10年</div>
+                        <div>10年以上</div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>最低学历 <em></em></dt>
+                    <dd>
+                        <div>不限</div>
+                        <div>大专</div>
+                        <div>本科</div>
+                        <div>硕士</div>
+                        <div>博士</div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>工作性质 <em></em></dt>
+                    <dd>
+                        <div>全职</div>
+                        <div>兼职</div>
+                        <div>实习</div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>发布时间 <em></em></dt>
+                    <dd>
+                        <div>今天</div>
+                        <div>3天内</div>
+                        <div>一周内</div>
+                        <div>一月内</div>
+                    </dd>
+                </dl>
+            </div>
+
+            &lt;!&ndash; QQ群 &ndash;&gt;
+            <div class="qq_group">
+                加入<span>前端</span>QQ群
+                <div class="f18">跟同行聊聊</div>
+                <p>160541839</p>
+            </div>
+
+            &lt;!&ndash; 对外合作广告位  &ndash;&gt;
+            <a href="http://www.w3cplus.com/" target="_blank" class="partnersAd">
+                <img src="style/images/w3cplus.png" width="230" height="80" alt="w3cplus"/>
+            </a>
+            <a href="" target="_blank" class="partnersAd">
+                <img src="style/images/jquery_school.jpg" width="230" height="80" alt="JQ学校"/>
+            </a>
+            <a href="http://linux.cn/" target="_blank" class="partnersAd">
+                <img src="style/images/linuxcn.png" width="230" height="80" alt="Linux中文社区"/>
+            </a>
+            <a href="http://zt.zhubajie.com/zt/makesite? utm_source=lagou.com&utm_medium=referral&utm_campaign=BD-yl"
+               target="_blank" class="partnersAd">
+                <img src="style/images/zhubajie.jpg" width="230" height="80" alt="猪八戒"/>
+            </a>
+            <a href="http://www.imooc.com" target="_blank" class="partnersAd">
+                <img src="style/images/muke.jpg" width="230" height="80" alt="幕课网"/>
+            </a>
+            &lt;!&ndash; 	            <a href="http://www.osforce.cn/" target="_blank" class="partnersAd">
+     <img src="style/images/osf-lg.jpg" width="230" height="80" alt="开源力量"  />
+ </a>
+&ndash;&gt;
+        </div>-->
+
+        <div class="content">
+            <div id="search_box">
+                <form id="searchForm2" name="searchForm2" >
+                    <ul id="searchType">
+                        <li data-searchtype="1" class="type_selected">找工作</li>
+                    </ul>
+                    <input type="text" v-model="entity.name" id="search_input"  value="前端开发"
+                           placeholder="请输入职位名称，如：产品经理"/>
+                    <input type="button" @click="search(1)" id="search_button" value="搜索"/>
+                </form>
+            </div>
+            <style>
+                .ui-autocomplete {
+                    width: 488px;
+                    background: #fafafa !important;
+                    position: relative;
+                    z-index: 10;
+                    border: 2px solid #91cebe;
+                }
+
+                .ui-autocomplete-category {
+                    font-size: 16px;
+                    color: #999;
+                    width: 50px;
+                    position: absolute;
+                    z-index: 11;
+                    right: 0px; /*top: 6px; */
+                    text-align: center;
+                    border-top: 1px dashed #e5e5e5;
+                    padding: 5px 0;
+                }
+
+                .ui-menu-item {
+                    *width: 439px;
+                    vertical-align: middle;
+                    position: relative;
+                    margin: 0px;
+                    margin-right: 50px !important;
+                    background: #fff;
+                    border-right: 1px dashed #ededed;
+                }
+
+                .ui-menu-item a {
+                    display: block;
+                    overflow: hidden;
+                }
+            </style>
+            <script type="text/javascript" src="style/js/search.min.js"></script>
+            <dl class="hotSearch">
+
+            </dl>
+            <dl class="workplace" id="workplaceSelect">
+                <dt class="fl">工作地点：</dt>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='全国'?'current':''" @click="entity.workAddress='全国';checked=false">全国</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='北京'?'current':''" @click="entity.workAddress='北京';checked=false">北京</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='上海'?'current':''" @click="entity.workAddress='上海';checked=false">上海</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='广州'?'current':''" @click="entity.workAddress='广州';checked=false">广州</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='深圳'?'current':''" @click="entity.workAddress='深圳';checked=false">深圳</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='成都'?'current':''" @click="entity.workAddress='成都';checked=false">成都</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='杭州'?'current':''" @click="entity.workAddress='杭州';checked=false">杭州</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='武汉'?'current':''" @click="entity.workAddress='武汉';checked=false">武汉</a>
+                    |
+                </dd>
+                <dd>
+                    <a href="javascript:;" :class="entity.workAddress=='南京'?'current':''" @click="entity.workAddress='南京';checked=false">南京</a>
+                    |
+                </dd>
+                <dd class="more">
+                    <a href="javascript:;"  :class="checked?'current':''" @click="workAddress=!workAddress">其他{{checked?':'+entity.workAddress:''}}</a>
+                    <div class="triangle citymore_arrow" @click="workAddress=!workAddress"></div>
+                </dd>
+                <dd id="box_expectCity" class="searchlist_expectCity dn" >
+                    <span class="bot"></span>
+                    <span class="top"></span>
+                    <dl>
+                        <dt>ABCDEF</dt>
+                        <dd>
+                            <span @click="entity.workAddress='北京';checked=false">北京</span>
+                            <span @click="entity.workAddress='长春';checked=true">长春</span>
+                            <span @click="entity.workAddress='成都';checked=false">成都</span>
+                            <span @click="entity.workAddress='重庆';checked=true">重庆</span>
+                            <span @click="entity.workAddress='长沙';checked=true">长沙</span>
+                            <span @click="entity.workAddress='常州';checked=true">常州</span>
+                            <span @click="entity.workAddress='东莞';checked=true">东莞</span>
+                            <span @click="entity.workAddress='大连';checked=true">大连</span>
+                            <span @click="entity.workAddress='佛山';checked=true">佛山</span>
+                            <span @click="entity.workAddress='福州';checked=true">福州</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>GHIJ</dt>
+                        <dd>
+                            <span @click="entity.workAddress='贵阳';checked=true">贵阳</span>
+                            <span @click="entity.workAddress='广州';checked=false">广州</span>
+                            <span @click="entity.workAddress='哈尔滨';checked=true">哈尔滨</span>
+                            <span @click="entity.workAddress='合肥';checked=true">合肥</span>
+                            <span @click="entity.workAddress='海口';checked=true">海口</span>
+                            <span @click="entity.workAddress='杭州';checked=false">杭州</span>
+                            <span @click="entity.workAddress='惠州';checked=true">惠州</span>
+                            <span @click="entity.workAddress='金华';checked=true">金华</span>
+                            <span @click="entity.workAddress='济南';checked=true">济南</span>
+                            <span @click="entity.workAddress='嘉兴';checked=true">嘉兴</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>KLMN</dt>
+                        <dd>
+                            <span @click="entity.workAddress='昆明';checked=true">昆明</span>
+                            <span @click="entity.workAddress='廊坊';checked=true">廊坊</span>
+                            <span @click="entity.workAddress='宁波';checked=true">宁波</span>
+                            <span @click="entity.workAddress='南昌';checked=true">南昌</span>
+                            <span @click="entity.workAddress='南京';checked=false">南京</span>
+                            <span @click="entity.workAddress='南宁';checked=true">南宁</span>
+                            <span @click="entity.workAddress='南通';checked=true">南通</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>OPQR</dt>
+                        <dd>
+                            <span @click="entity.workAddress='青岛';checked=true">青岛</span>
+                            <span @click="entity.workAddress='泉州';checked=true">泉州</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>STUV</dt>
+                        <dd>
+                            <span @click="entity.workAddress='上海';checked=false">上海</span>
+                            <span @click="entity.workAddress='石家庄';checked=true">石家庄</span>
+                            <span @click="entity.workAddress='绍兴';checked=true">绍兴</span>
+                            <span @click="entity.workAddress='沈阳';checked=true">沈阳</span>
+                            <span @click="entity.workAddress='深圳';checked=false">深圳</span>
+                            <span @click="entity.workAddress='苏州';checked=true">苏州</span>
+                            <span @click="entity.workAddress='天津';checked=true">天津</span>
+                            <span @click="entity.workAddress='太原';checked=true">太原</span>
+                            <span @click="entity.workAddress='台州';checked=true">台州</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>WXYZ</dt>
+                        <dd>
+                            <span @click="entity.workAddress='武汉';checked=false">武汉</span>
+                            <span @click="entity.workAddress='无锡';checked=true">无锡</span>
+                            <span @click="entity.workAddress='温州';checked=true">温州</span>
+                            <span @click="entity.workAddress='西安';checked=true">西安</span>
+                            <span @click="entity.workAddress='厦门';checked=true">厦门</span>
+                            <span @click="entity.workAddress='烟台';checked=true">烟台</span>
+                            <span @click="entity.workAddress='珠海';checked=true">珠海</span>
+                            <span @click="entity.workAddress='中山';checked=true">中山</span>
+                            <span @click="entity.workAddress='郑州';checked=true">郑州</span>
+                        </dd>
+                    </dl>
+                </dd>
+            </dl>
+
+            <ul class="hot_pos reset">
+                <li class="odd clearfix" v-for="entity in pageInfo.list">
+                    <div class="hot_pos_l">
+                        <div class="mb10">
+                            <a :href="'TouDi.html?id='+entity.id" target="_blank">{{entity.name}}</a>
+                            &nbsp;
+                            <span class="c9">[{{entity.workAddress}}]</span>
+                        </div>
+                        <span><em class="c7">月薪：</em>{{entity.salaryMin}}k-{{entity.salaryMax}}k</span>
+                        <span><em class="c7">经验：</em> {{entity.workYear}}</span>
+                        <span><em class="c7">最低学历： </em>{{entity.education}}</span>
+                        <br>
+                        <span>发布时间：{{formatDate(entity.createDate)}}</span>
+                    </div>
+                    <div class="hot_pos_r">
+                        <div class="apply">
+                            <a :href="'TouDi.html?id='+entity.id" target="_blank">投个简历</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="Pagination myself" v-show="pageInfo.list.length>0">
+                <span v-show="!pageInfo.isFirstPage" @click="search(1)">首页</span>
+                <span v-show="!pageInfo.isFirstPage"
+                      @click="search(pageInfo.prePage)">上一页 </span>
+                <span v-for="page in pageInfo.navigatepageNums"
+                      :class="page==pageInfo.pageNum?'current':''" @click="search(page)">{{page}}</span>
+                <span v-show="!pageInfo.isLastPage"
+                      @click="search(pageInfo.nextPage)">下一页 </span>
+                <span v-show="!pageInfo.isLastPage"
+                      @click="search(pageInfo.total)">尾页</span>
+            </div>
+        </div>
+
+
+        <div class="clear"></div>
+        <input type="hidden" id="resubmitToken" value=""/>
+        <a id="backtop" title="回到顶部" rel="nofollow"></a>
+    </div><!-- end #container -->
+</div><!-- end #body -->
+
+<script type="text/javascript" src="style/js/core.min.js"></script>
+<script type="text/javascript" src="style/js/popup.min.js"></script>
+</div>
+<script src="js/controller/JobSearch.js"></script>
+</body>
+</html>

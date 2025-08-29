@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<AnchorPane prefHeight="410.0" prefWidth="622.0" xmlns="http://javafx.com/javafx/8.0.121"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hospital.view.controller.LoginController">
+    <children>
+        <Label contentDisplay="CENTER" layoutX="211.0" layoutY="66.0" text="医院信息管理系统" textAlignment="CENTER"
+               textFill="#391717" textOverrun="CLIP">
+            <font>
+                <Font size="25.0"/>
+            </font>
+        </Label>
+        <TextField fx:id="textField" layoutX="282.0" layoutY="162.0"/>
+        <PasswordField fx:id="passwordField" layoutX="282.0" layoutY="215.0"/>
+        <Label layoutX="200.0" layoutY="165.0" text="账号：">
+            <font>
+                <Font size="13.0"/>
+            </font>
+        </Label>
+        <Label layoutX="201.0" layoutY="219.0" text="密码：">
+            <font>
+                <Font size="13.0"/>
+            </font>
+        </Label>
+        <Button layoutX="371.0" layoutY="269.0" mnemonicParsing="false" onMouseClicked="#login" text="登录">
+            <font>
+                <Font size="15.0"/>
+            </font>
+        </Button>
+        <CheckBox fx:id="checkbox" layoutX="205.0" layoutY="276.0" mnemonicParsing="false"
+                  onMouseClicked="#changeSelected" text="是否医生"/>
+        <Label fx:id="errmsg" layoutX="266.0" layoutY="318.0" prefHeight="23.0" prefWidth="193.0" textFill="RED"/>
+    </children>
+</AnchorPane>

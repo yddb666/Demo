@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.dao.CommentDao">
+	<insert id="save" parameterType="Comment">
+		insert into comment
+		(id,information,comment,create_date,create_user)
+		values(#{id},#{information},#{comment},#{createDate},#{createUser})
+	</insert>
+	<delete id="delete" parameterType="int">
+		delete from comment where
+		id=#{id}
+	</delete>
+	<select id="findByInformation" resultType="Comment">
+		select * from comment where information = #{information}
+	</select>
+</mapper>

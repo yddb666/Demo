@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.dao.InformationDao">
+	<insert id="save" parameterType="Information">
+		insert into information
+		(id,title,content,type,image,create_user,create_date,update_user,update_date)
+		values(#{id},#{title},#{content},#{type},#{image},#{createUser},#{createDate},#{updateUser},#{updateDate})
+	</insert>
+	<delete id="delete" parameterType="int">
+		delete from information where
+		id=#{id}
+	</delete>
+	<select id="findAll" resultType="Information">
+		select * from information
+	</select>
+	<select id="findById" resultType="Information">
+		select * from information where
+		id = #{id}
+	</select>
+	<select id="findByTitle" resultType="Information">
+		select * from information where
+		title = #{title}
+	</select>
+	<select id="findByType" resultType="Information">
+		select * from information where
+		type = #{type}
+	</select>
+	<update id="update">
+		update information set
+		title = #{title},
+		content = #{content},
+		type = #{type},
+		image = #{image},
+		update_user = #{updateUser},
+		update_date = #{updateDate}
+		 where id =#{id}
+	</update>
+	<select id="findFavorite" resultType="java.util.Map">
+		select * from favorite where
+		uid=#{uId} and iid=#{iId}
+	</select>
+	<insert id="addFavorite" >
+	insert into favorite
+		(uid,iid)
+		values(#{uId},#{iId})
+	</insert>
+	<delete id="deleteFavorite" >
+		delete from favorite where
+		iid=#{iId} and uid=#{uId}
+	</delete>
+	<delete id="deleteFavoriteByIid" >
+		delete from favorite where
+		iid=#{iId}
+	</delete>
+	<select id="findFavoriteByUid" resultType="java.util.Map">
+		select * from favorite where
+		uid=#{uId}
+	</select>
+
+	<select id="findByLikeTitle" resultType="Information">
+		select * from information where
+		title like CONCAT("%",#{uId},"%")
+	</select>
+</mapper>

@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      maxFileSize: -1
+      maxRequestSize: -1
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/demo?characterEncoding=utf-8
+    username: root
+    password: 123456
+pagehelper:
+  helperDialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
